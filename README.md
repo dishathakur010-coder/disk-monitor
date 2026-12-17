@@ -5,10 +5,11 @@ Plain Java 17 + Maven CLI tool (`CsvLoader`, `RuleLoader`, `Rules`, `Main`) usin
 ## How to Run
 
 Requires Java 17 and Maven 3.8+. Run from the repository root with one command:
+
 The first run needs internet to download libraries.
 
 ```bash
-mvn -q compile exec:java -Dexec.args="disk_usage.csv rules.json"
+mvn -q compile exec:java "-Dexec.args=disk_usage.csv rules.json"
 ```
 
 Run the test suite:
@@ -26,7 +27,6 @@ mvn test
 - **`inode_divergence`**: Compares against the previous reading (even across missing days); never fires on the first reading.
 - **Messy data**: Duplicate `(date, host)` rows keep the last row with a `stderr` warning; malformed/negative/`total_gb <= 0` CSV rows skip with a `stderr` warning (`used_gb > total_gb` is allowed); rule hosts with no data emit a `stderr` warning; unknown rule types or invalid numbers exit non-zero. Output is sorted by date, then numeric rule id (lexicographic fallback).
 
-## AI Assistant Usage (Summary)
 
 ## How I used AI
 Claude: to understand the rules with examples, choose Java,
@@ -38,9 +38,16 @@ Prompts in brief:
 2. List unclear points and messy-data cases, with options.
 3. Build the project with my chosen rules and add tests.
 
+
 ## What the AI got wrong, and what I changed
 - It used a Java 21 switch feature in a Java 17 project.
   The build failed on mvn test; it was rewritten for Java 17.
 - It suggested restarting history after a missing day for
   days_to_full and inode_divergence, which could delay or miss
   alerts. I changed both to work across the gap.
+
+
+## Known limitations
+- Quoted CSV values ("db-prod-01") are not supported.
+- CSV columns must be in the order shown in the brief.
+- inode_pct above 100 is not rejected.
