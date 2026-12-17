@@ -85,5 +85,9 @@ Decisions:
 - Unknown rule type or invalid numbers: clear error, non-zero exit. Rule host with no data: warn.
 - Sort by date, then rule id (numeric if possible). (Nd) = streak_days or lookback_days.
 
+## Prompt 10
+
+mvn test fails: Rules.java line 61 uses a pattern-matching switch, which needs Java 21. Rewrite it for Java 17 using plain if / instanceof. Don't change the behaviour or upgrade Java. Edit only; don't run any commands.
+
 Add sample disk_usage.csv (the brief's 4 rows) and rules.json. Write tests for each decision and exact boundaries, run them and show the result. Keep adding my prompts word for word to PROMPTS.md.
 Finally give me the one command to run the program.
